@@ -33,6 +33,7 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run build && node --test test/*.test.mjs",
+    "test:coverage": "npm run build && c8 --include 'dist/**' node --test test/*.test.mjs",
     "test:live": "npm run build && node test/live.mjs",
     "prepublishOnly": "npm run typecheck && npm test"
   },
@@ -43,6 +44,7 @@
     "@opencode/ai": "2.6.1",
     "@opencode/plugin": "2.6.1",
     "@types/node": "^22.15.0",
+    "c8": "^9.1.0",
     "typescript": "^7.0.2"
   }
 }

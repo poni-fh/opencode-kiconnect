@@ -81,6 +81,10 @@ test("clampEffort: mirrors the nearest accepted level", () => {
   assert.equal(clampEffort(oss, "minimal"), "low");
 });
 
+test("clampEffort: an empty rule falls back to the requested word", () => {
+  assert.equal(clampEffort({}, "low"), "low");
+});
+
 test("variantsFor: only accepted levels are published", () => {
   const gpt6 = variantsFor(modelFromId("gpt-6-luna"));
   assert.deepEqual(gpt6.map((v) => v.id), ["none", "low", "medium", "high", "xhigh", "max"]);

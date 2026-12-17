@@ -27,6 +27,45 @@ import {
 const PROVIDER_ID = Provider.ID.make("kiconnect");
 const INTEGRATION_ID = Integration.ID.make("kiconnect");
 const FETCH_TIMEOUT_MS = 10_000;
+
+/**
+ * V2 has no chat.params. These hooks build every request shape, so mapping
+ * here covers the agent loop plus compaction, title generation, and synthetic
+ * requests. The effort vocabulary differs per family and a level the backend
+ * does not know returns HTTP 400, so clamp to what is offered.
+ *
+ * Module scope and exported for tests: the functions capture nothing from
+ * setup(), and Plugin.define is the identity function, so importing the
+ * plugin module in a test has no host requirements.
+ */
+export const sanitize = (event: {
+  model: { id: string };
+  options: Record<string, unknown>;
+}) => {
+  const options = event.options;
+  const requested = options.reasoningEffort ?? options.reasoning_effort;
+  delete options.reasoningEffort;
+  delete options.reasoning_effort;
+  if (requested === undefined) return;
+  const rule = EFFORT[familyOf(event.model.id)];
+  if (!rule) return;
+  options.reasoningEffort = clampEffort(rule, String(requested));
+};
+
+/**
+ * A stored key with stray whitespace 401s every chat even when discovery is
+ * fine, because inference auth is OpenCode's own. Trim it on the wire.
+ */
+export const trimAuth = (event: { request: { headers: Headers } }) => {
+  const value = event.request.headers.get("authorization");
+  if (!value) return;
+  const bearer = /^Bearer (.*)$/.exec(value);
+  const raw = bearer?.[1];
+  if (raw === undefined) return;
+  const token = raw.trim();
+  if (token === raw) return;
+  event.request.headers.set("authorization", `Bearer ${token}`);
+};
 // Re-discovery TTL. A TUI outlives its startup conditions: the deployment set
 // moves per user group, a failed fetch has to heal, and a key exported after
 // launch has to start working.
@@ -209,37 +248,8 @@ export default Plugin.define({
       });
     });
 
-    // V2 has no chat.params. These hooks build every request shape, so mapping
-    // here covers the agent loop plus compaction, title generation, and
-    // synthetic requests. The effort vocabulary differs per family and a level
-    // the backend does not know returns HTTP 400, so clamp to what is offered.
-    const sanitize = (event: {
-      model: { id: string };
-      options: Record<string, unknown>;
-    }) => {
-      const options = event.options;
-      const requested = options.reasoningEffort ?? options.reasoning_effort;
-      delete options.reasoningEffort;
-      delete options.reasoning_effort;
-      if (requested === undefined) return;
-      const rule = EFFORT[familyOf(event.model.id)];
-      if (!rule) return;
-      options.reasoningEffort = clampEffort(rule, String(requested));
-    };
-
-    // A stored key with stray whitespace 401s every chat even when discovery
-    // is fine, because inference auth is OpenCode's own. Trim it on the wire.
-    const trimAuth = (event: { request: { headers: Headers } }) => {
-      const value = event.request.headers.get("authorization");
-      if (!value) return;
-      const bearer = /^Bearer (.*)$/.exec(value);
-      const raw = bearer?.[1];
-      if (raw === undefined) return;
-      const token = raw.trim();
-      if (token === raw) return;
-      event.request.headers.set("authorization", `Bearer ${token}`);
-    };
-
+    // Register the request-shape hooks (sanitize, trimAuth — see module scope)
+    // for every place a request body gets built.
     const registrations = await Promise.all([
       ctx.session.hook("context", sanitize, { providerID: PROVIDER_ID }),
       ctx.session.hook("compaction", sanitize, { providerID: PROVIDER_ID }),

@@ -1,0 +1,29 @@
+name: Live gateway check
+
+# Runs the catalog checks against the real KI:connect gateway. Only on main
+# pushes and weekly — never on pull_request, so fork PRs never see the secret.
+#
+# Secret: KICONNECT_API_KEY (repo secret).
+# Key lifetime: KI:connect virtual keys lapse after one month WITHOUT a web
+# UI login; API usage does not extend them. A red run here means the key
+# lapsed: sign in at https://chat.kiconnect.nrw (extends the key) or rotate
+# it in the web UI and update this secret.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1" # weekly, Monday morning
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:live
+        env:
+          KICONNECT_API_KEY: ${{ secrets.KICONNECT_API_KEY }}

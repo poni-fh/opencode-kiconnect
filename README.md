@@ -63,8 +63,10 @@ export KICONNECT_API_KEY="your-kiconnect-api-key"
 ```
 
 Get a key in the KI:connect web UI: click your name (bottom left) → **API-Schlüsselverwaltung**
-→ **Schlüssel erstellen**. Note that virtual keys **expire after one month** and must be
-rotated; `/connect` lets you swap the key without touching any config file.
+→ **Schlüssel erstellen**. Virtual keys have a **one-month lifetime that renews
+automatically** whenever you sign in to the web UI during that window, so regular use never
+expires them; only keys left unused for a month lapse and need the **Rotieren** action.
+`/connect` lets you swap the key without touching any config file.
 
 The provider is `auto`-activated: it appears once OpenCode can see an env or `/connect`
 connection. On first load the plugin queries `/v1/models` with that credential. If discovery
@@ -118,8 +120,14 @@ Facts measured against the gateway (2026-12-17) that change how you should use t
 npm install
 npm run typecheck
 npm test          # builds dist/ and runs the catalog rule tests
+npm run test:coverage # c8 report over dist/ (catalog rules ~99%, plugin wiring via test:live)
 npm run test:live # checks the catalog against the real gateway; needs KICONNECT_API_KEY
 ```
+
+Coverage uses c8 rather than Node's built-in `--experimental-test-coverage`: on Node 22.6
+the built-in reporter crashes (TypeError reading 'line') on source-mapped modules once an
+async function runs. `src/index.ts` stays low by design — the `setup()` wiring is covered
+by `test:live` and a real OpenCode session, the hook logic by `test/hooks.test.mjs`.
 
 To point a local OpenCode at the built plugin, use a **directory** entry in `plugins`
 (a `.ts` file path is ignored with a warning); relative paths resolve against the config
