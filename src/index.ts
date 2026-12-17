@@ -1,3 +1,10 @@
+/**
+ * Portions of this file (the trimAuth hook, the credential-switch watch and
+ * refresh-timer scaffolding, parts of discover()) are adapted from
+ * opencode-blablador, MIT Licensed, Copyright (c) 2026 the opencode-blablador
+ * authors, https://github.com/D3mianGianoz/blablador — see LICENSE for the
+ * full notices.
+ */
 import { Integration, Model, Plugin, Provider } from "@opencode/plugin";
 import {
   BASE_URL,

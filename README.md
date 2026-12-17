@@ -131,6 +131,14 @@ file's directory.
   companion widget that shows which model actually answered and the hourly quota left.
   It observes the `kiconnect` provider id this plugin registers.
 
+## Acknowledgements
+
+Portions of this plugin (credential resolution, effort clamping, the catalog-signature
+check, and the refresh/discovery scaffolding) are adapted from
+[opencode-blablador](https://github.com/D3mianGianoz/blablador), MIT Licensed, Copyright
+(c) 2026 the opencode-blablador authors. All KI:connect catalog data and measurements are
+original to this project. See [LICENSE](./LICENSE) for the full notices.
+
 ## License
 
 MIT

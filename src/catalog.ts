@@ -1,4 +1,11 @@
 /**
+ * Portions of this file (resolveToken, clampEffort, catalogSignature, the
+ * refresh/discovery scaffolding) are adapted from opencode-blablador, MIT
+ * Licensed, Copyright (c) 2026 the opencode-blablador authors,
+ * https://github.com/D3mianGianoz/blablador — see LICENSE for the full
+ * notices. All catalog data (measurements, family/effort tables) is original
+ * to this project.
+ *
  * Catalog rules for the KI:connect provider plugin.
  *
  * Everything in here was measured against the live gateway at
