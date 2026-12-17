@@ -1,0 +1,48 @@
+{
+  "name": "opencode-kiconnect",
+  "version": "0.1.0",
+  "description": "KI:connect (NRW university AI platform) provider plugin for OpenCode: live model catalog, measured context windows, per-family reasoning effort, Responses-API routing for GPT-6, and an embed tool",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "kiconnect",
+    "ki-connect",
+    "nrw",
+    "openai-compatible",
+    "university"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:live": "npm run build && node test/live.mjs",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.1.4"
+  },
+  "devDependencies": {
+    "@opencode/ai": "2.6.1",
+    "@opencode/plugin": "2.6.1",
+    "@types/node": "^22.15.0",
+    "typescript": "^7.0.2"
+  }
+}
