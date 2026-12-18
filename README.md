@@ -147,6 +147,9 @@ check, and the refresh/discovery scaffolding) are adapted from
 (c) 2026 the opencode-blablador authors. All KI:connect catalog data and measurements are
 original to this project. See [LICENSE](./LICENSE) for the full notices.
 
+Built with the assistance of an AI coding agent (OpenCode); all design decisions, gateway
+measurements, and review by the author.
+
 ## License
 
 MIT
