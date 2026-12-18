@@ -128,6 +128,9 @@ Coverage uses c8 rather than Node's built-in `--experimental-test-coverage`: on 
 the built-in reporter crashes (TypeError reading 'line') on source-mapped modules once an
 async function runs. `src/index.ts` stays low by design — the `setup()` wiring is covered
 by `test:live` and a real OpenCode session, the hook logic by `test/hooks.test.mjs`.
+CI runs `test:coverage` on every push and pull request, writes the c8 table to the workflow
+run summary (`scripts/coverage-summary.mjs` → `$GITHUB_STEP_SUMMARY`), and uploads the lcov
+HTML report as an artifact.
 
 `npm audit` flags dev-only transitive deps (`glob`/`minimatch`/`tar` via `@opencode/util`
 and `test-exclude`). The published package has no runtime dependencies, so consumers never

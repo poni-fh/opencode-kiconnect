@@ -41,7 +41,7 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run build && node --test test/*.test.mjs",
-    "test:coverage": "npm run build && c8 --include 'dist/**' node --test test/*.test.mjs",
+    "test:coverage": "npm run build && c8 --include 'dist/**' --reporter=text --reporter=lcov --reporter=json-summary node --test test/*.test.mjs",
     "test:live": "npm run build && node test/live.mjs",
     "prepublishOnly": "npm run typecheck && npm test"
   },
