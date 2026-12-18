@@ -13,6 +13,14 @@
     "openai-compatible",
     "university"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/poni-fh/opencode-kiconnect.git"
+  },
+  "bugs": {
+    "url": "https://github.com/poni-fh/opencode-kiconnect/issues"
+  },
+  "homepage": "https://github.com/poni-fh/opencode-kiconnect#readme",
   "files": [
     "dist",
     "README.md",
