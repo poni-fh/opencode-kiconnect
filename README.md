@@ -129,6 +129,11 @@ the built-in reporter crashes (TypeError reading 'line') on source-mapped module
 async function runs. `src/index.ts` stays low by design — the `setup()` wiring is covered
 by `test:live` and a real OpenCode session, the hook logic by `test/hooks.test.mjs`.
 
+`npm audit` flags dev-only transitive deps (`glob`/`minimatch`/`tar` via `@opencode/util`
+and `test-exclude`). The published package has no runtime dependencies, so consumers never
+install them; upstream pins exclude the fixed versions, and the only automated fixes are
+breaking downgrades — revisit when upstream repins.
+
 To point a local OpenCode at the built plugin, use a **directory** entry in `plugins`
 (a `.ts` file path is ignored with a warning); relative paths resolve against the config
 file's directory.
