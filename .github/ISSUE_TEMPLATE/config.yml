@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: KI:connect support (ITC FAQ)
+    url: https://help.itc.rwth-aachen.de/service/1808737e10424937b76e564ed15d8028/faq/
+    about: Key issues, quota, model availability, and gateway errors belong with the KI:connect operators.
+  - name: Report a security vulnerability
+    url: https://github.com/poni-fh/opencode-kiconnect/security/advisories/new
+    about: Report security issues privately instead of opening a public issue.

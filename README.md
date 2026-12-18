@@ -158,6 +158,9 @@ original to this project. See [LICENSE](./LICENSE) for the full notices.
 Built with the assistance of an AI coding agent (OpenCode); all design decisions, gateway
 measurements, and review by the author.
 
-## License
+## Community
 
-MIT
+- [Contributing](CONTRIBUTING.md)
+- [Accessibility](ACCESSIBILITY.md)
+- [Security policy](SECURITY.md)
+- [License](LICENSE)
