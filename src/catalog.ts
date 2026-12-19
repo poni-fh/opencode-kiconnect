@@ -164,9 +164,12 @@ export function displayName(id: string): string {
  * pi clamps a request for a level the backend rejects to the nearest available
  * one; mirror that, or a stored variant silently drops to the weakest word.
  * Upward first, then downward, then the first level the family offers.
+ * A word outside LEVELS is passed through unchanged so the backend rejects it
+ * with its list of supported values instead of silently turning effort off.
  */
 export function clampEffort(rule: Partial<Record<Level, string>>, requested: string): string {
-  const from = Math.max(LEVELS.indexOf(requested as Level), 0);
+  const from = LEVELS.indexOf(requested as Level);
+  if (from === -1) return requested;
   for (const level of LEVELS.slice(from)) {
     const word = rule[level];
     if (typeof word === "string") return word;
@@ -214,7 +217,7 @@ export function resolveToken(
     credential &&
     (credential.type === "key" || credential.type === "api_key") &&
     typeof credential.key === "string"
-      ? credential.key
+      ? credential.key.trim()
       : undefined;
   const token = (stored || envToken || "").trim();
   return token === "" ? undefined : token;

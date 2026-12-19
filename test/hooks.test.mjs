@@ -46,6 +46,12 @@ test("sanitize: unknown family uses the generic guess rule", () => {
   assert.equal(options.reasoningEffort, "low");
 });
 
+test("sanitize: unknown effort word is passed through unchanged", () => {
+  const options = { reasoningEffort: "hgih" };
+  sanitize({ model: { id: "gpt-6-sol" }, options });
+  assert.equal(options.reasoningEffort, "hgih");
+});
+
 test("sanitize: snake_case key is read, normalized to camelCase, both deleted first", () => {
   const options = { reasoning_effort: "low", other: 1 };
   sanitize({ model: { id: "gpt-5.5" }, options });

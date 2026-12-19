@@ -85,6 +85,11 @@ test("clampEffort: an empty rule falls back to the requested word", () => {
   assert.equal(clampEffort({}, "low"), "low");
 });
 
+test("clampEffort: unknown words pass through for the backend to reject", () => {
+  assert.equal(clampEffort({ none: "none", low: "low", high: "high" }, "hgih"), "hgih");
+  assert.equal(clampEffort({ none: "none", high: "high" }, ""), "");
+});
+
 test("variantsFor: only accepted levels are published", () => {
   const gpt6 = variantsFor(modelFromId("gpt-6-luna"));
   assert.deepEqual(gpt6.map((v) => v.id), ["none", "low", "medium", "high", "xhigh", "max"]);
@@ -120,4 +125,9 @@ test("resolveToken: stored key wins, everything is trimmed, empty is undefined",
   assert.equal(resolveToken(undefined, "  env-key \n"), "env-key");
   assert.equal(resolveToken({ type: "key", key: "   " }, "  "), undefined);
   assert.equal(resolveToken(undefined, undefined), undefined);
+});
+
+test("resolveToken: a whitespace-only stored key falls back to the environment", () => {
+  assert.equal(resolveToken({ type: "key", key: "   " }, "env-key"), "env-key");
+  assert.equal(resolveToken({ type: "api_key", key: "" }, "env-key"), "env-key");
 });
