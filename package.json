@@ -1,6 +1,6 @@
 {
   "name": "opencode-kiconnect",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "KI:connect (NRW university AI platform) provider plugin for OpenCode: live model catalog, measured context windows, per-family reasoning effort, Responses-API routing for GPT-6, and an embed tool",
   "type": "module",
   "license": "MIT",
