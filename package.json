@@ -49,8 +49,8 @@
     "@opencode/plugin": ">=2.1.4"
   },
   "devDependencies": {
-    "@opencode/ai": "2.6.1",
-    "@opencode/plugin": "2.6.1",
+    "@opencode/ai": "2.6.4",
+    "@opencode/plugin": "2.6.4",
     "@types/node": "^22.15.0",
     "c8": "^9.1.0",
     "typescript": "^7.0.2"
