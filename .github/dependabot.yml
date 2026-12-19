@@ -12,6 +12,12 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: "development"
+    ignore:
+      # Keep the types on the minimum supported Node major (engines: >=22).
+      # Node 26 types would let Node-26-only APIs pass typecheck while CI and
+      # users run Node 22.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   # Monthly grouped bump of the workflow actions (checkout, setup-node,
   # upload-artifact).
